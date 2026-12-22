@@ -1,13 +1,15 @@
 ﻿using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Text;
+using System.Text.Unicode;
 
 namespace FileSender.Core.Network.Client
 {
     public class Discover
     {
         private static object SyncObject = new object();
-        public async Task<List<IPAddress>> ConnectDummmy() //Basically port scan, cry about it
+        public async Task<List<IPAddress>> ConnectDummmy() 
         {
             List<IPAddress> probablyOpen = new List<IPAddress>();
             foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
@@ -31,7 +33,7 @@ namespace FileSender.Core.Network.Client
                             ip[3] = i;
                             ips.Add(new IPAddress(ip));
                         }
-                        await Parallel.ForEachAsync(ips, new ParallelOptions { MaxDegreeOfParallelism = 3 }, 
+                        await Parallel.ForEachAsync(ips, new ParallelOptions { MaxDegreeOfParallelism = 100 }, 
                             async (ip, ct) => 
                             { 
                                 bool result = await TryConnect(ip.ToString(), CoreSettings.CS.Port);
@@ -55,7 +57,7 @@ namespace FileSender.Core.Network.Client
 
         private async Task<bool> TryConnect(string ip, int port)
         {
-            Socket dummySocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            Socket dummySocket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             CancellationTokenSource CTS = new CancellationTokenSource();
             Task result = TryValid(dummySocket, ip, port, CTS.Token);
             Task timeout = Task.Delay(400);
@@ -77,7 +79,22 @@ namespace FileSender.Core.Network.Client
         private async Task<bool> TryValid(Socket dummySocket, string ip, int port, CancellationToken CT)
         {
             await dummySocket.ConnectAsync(ip, port, CT);
-            return dummySocket.Connected;
+            await dummySocket.SendAsync(UTF8Encoding.UTF8.GetBytes("HELLO"));
+            byte[] msg = new byte[10];
+            int msgindex = 0;
+            while (msgindex < 10)
+            {
+                int received = await dummySocket.ReceiveAsync(msg.AsMemory(msgindex, 5 - msgindex), SocketFlags.None);
+                if (received == 0)
+                    return false;
+
+                msgindex += received;
+            }
+            string msgresult = UTF8Encoding.UTF8.GetString(msg, 0, 10);
+            if (msgresult == "HELLOREPLY")
+                return true;
+
+            return false;
         }
     }
 }

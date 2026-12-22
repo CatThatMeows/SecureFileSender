@@ -1,7 +1,12 @@
+using FileSender.Core;
 using FileSender.Core.Client;
 using FileSender.Core.Network;
 using FileSender.Core.Packets;
+using Newtonsoft.Json;
+using Org.BouncyCastle.Utilities;
 using System.Reflection;
+using System.Text;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace FileSenderTesterApp
 {
@@ -119,6 +124,43 @@ namespace FileSenderTesterApp
         private async void disconnectBTN_Click(object sender, EventArgs e)
         {
             await con.Disconnect();
+        }
+
+        private void saveBTN_Click(object sender, EventArgs e)
+        {
+            TestInstance ti = new TestInstance();
+            ti.requestBody = requestBodyTB.Text;
+            ti.sendTimes = (int)packetsToSendNSB.Value;
+            ti.packetType = packetTypesCB.SelectedItem.ToString();
+
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "JSON Files (*.json)|*.json";
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    File.WriteAllText(sfd.FileName, JsonConvert.SerializeObject(ti));
+                }
+            }
+        }
+
+        private void loadBTN_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog opf = new OpenFileDialog())
+            {
+                opf.Multiselect = false;
+                opf.Filter = "JSON Files (*.json)|*.json";
+
+                if (opf.ShowDialog() == DialogResult.OK)
+                {
+                    TestInstance ti = JsonConvert.DeserializeObject<TestInstance>(File.ReadAllText(opf.FileName));
+                    if (ti != null)
+                    {
+                        requestBodyTB.Text = ti.requestBody;
+                        packetTypesCB.SelectedIndex = packetTypesCB.FindStringExact(ti.packetType);
+                        packetsToSendNSB.Value = ti.sendTimes;
+                    }
+                }
+            }
         }
     }
 }

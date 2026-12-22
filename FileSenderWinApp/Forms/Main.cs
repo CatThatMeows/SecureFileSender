@@ -57,7 +57,10 @@ namespace FileSenderWinApp.Forms
             if (CoreSettings.CS.ServerCertificate != null)
             {
                 if (Listener.Server.IsAwaitingReset)
+                {
                     await Listener.Server.StartServer(CoreSettings.CS.Port, packetHandler);
+                    
+                }
                 else
                     MessageBox.Show("Server is already running");
             }
