@@ -16,27 +16,27 @@ namespace FileSender.Core.Network.Server
         {
             UDPListenerSocket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             UDPListenerSocket.Bind(new IPEndPoint(IPAddress.Any, port));
-            UDPListenerSocket.Listen(100);
 
-            while (!ServerCTS.IsCancellationRequested)
+            byte[] buffer = new byte[1024];
+
+            while (!IsAwaitingReset)
             {
-                Socket colombus = await UDPListenerSocket.AcceptAsync(ServerCTS.Token);
-                byte[] colombusbuffer = new byte[5];
-                int msgindex = 0;
-                while(msgindex < 5)
-                {
-                    int received = await colombus.ReceiveAsync(colombusbuffer.AsMemory(msgindex, 5 - msgindex), SocketFlags.None, ServerCTS.Token);
-                    if (received == 0)
-                        return;
+                EndPoint remote = new IPEndPoint(IPAddress.Any, 0);
 
-                    msgindex += received;
-                }
-                string msg = UTF8Encoding.UTF8.GetString(colombusbuffer, 0, 5);
-                if (msg == "HELLO")
+                try
                 {
-                    colombus.Send(UTF8Encoding.UTF8.GetBytes("HELLOREPLY"));
-                    int i = 0;
+                    SocketReceiveFromResult result = await UDPListenerSocket.ReceiveFromAsync(buffer, SocketFlags.None, remote, ServerCTS.Token);
+
+                    string msg = UTF8Encoding.UTF8.GetString(buffer, 0, result.ReceivedBytes);
+
+                    if (msg == "HELLO")
+                    {
+                        byte[] response = UTF8Encoding.UTF8.GetBytes("HELLOREPLY");
+
+                        await UDPListenerSocket.SendToAsync(response, SocketFlags.None, result.RemoteEndPoint, ServerCTS.Token);
+                    }
                 }
+                catch { break; }
             }
         }
         public async Task StartServer(int port, PacketHandler packetHandler)

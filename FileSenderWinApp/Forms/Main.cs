@@ -47,7 +47,9 @@ namespace FileSenderWinApp.Forms
                 Discover dc = new Discover();
                 List<IPAddress> ips = await dc.ConnectDummmy();
 
-                for(int i = 0; i <  ips.Count; i++)
+                MessageBox.Show(ips.Count().ToString());
+
+                for(int i = 0; i < ips.Count; i++)
                     await ((ClientServerList)FormHandler.ClientServerList).Connect(ips[i].ToString(), CoreSettings.CS.Port);
             }
         }
@@ -58,8 +60,12 @@ namespace FileSenderWinApp.Forms
             {
                 if (Listener.Server.IsAwaitingReset)
                 {
-                    await Listener.Server.StartServer(CoreSettings.CS.Port, packetHandler);
-                    
+                    var listener = Task.Run(() => Listener.Server.StartServer(CoreSettings.CS.Port, packetHandler));
+                    var udpdiscover = Task.Run(() => Listener.Server.StartDiscoveryServer(CoreSettings.CS.Port));
+
+                    Task[] tasks = { listener, udpdiscover };
+
+                    await Task.WhenAll(tasks);
                 }
                 else
                     MessageBox.Show("Server is already running");
