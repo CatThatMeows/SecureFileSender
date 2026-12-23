@@ -58,6 +58,7 @@ namespace FileSenderWinApp.Forms.Client
             {
                 if(item.Tag == (Connection)sender)
                 {
+                    ServerHandler.SH.RemoveServer((Connection)sender);
                     item.Remove();
                 }
             }

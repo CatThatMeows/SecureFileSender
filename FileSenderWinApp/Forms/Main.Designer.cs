@@ -37,6 +37,7 @@
             clientToolStripMenuItem = new ToolStripMenuItem();
             serverlistToolStripMenuItem = new ToolStripMenuItem();
             mainPanel = new Panel();
+            scheduledTasksToolStripMenuItem = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -60,34 +61,34 @@
             // filesToolStripMenuItem
             // 
             filesToolStripMenuItem.Name = "filesToolStripMenuItem";
-            filesToolStripMenuItem.Size = new Size(116, 22);
+            filesToolStripMenuItem.Size = new Size(180, 22);
             filesToolStripMenuItem.Text = "Files";
             filesToolStripMenuItem.Click += filesToolStripMenuItem_Click;
             // 
             // settingsToolStripMenuItem
             // 
             settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            settingsToolStripMenuItem.Size = new Size(116, 22);
+            settingsToolStripMenuItem.Size = new Size(180, 22);
             settingsToolStripMenuItem.Text = "Settings";
             settingsToolStripMenuItem.Click += settingsToolStripMenuItem_Click;
             // 
             // startToolStripMenuItem
             // 
             startToolStripMenuItem.Name = "startToolStripMenuItem";
-            startToolStripMenuItem.Size = new Size(116, 22);
+            startToolStripMenuItem.Size = new Size(180, 22);
             startToolStripMenuItem.Text = "Start";
             startToolStripMenuItem.Click += startToolStripMenuItem_Click;
             // 
             // stopToolStripMenuItem
             // 
             stopToolStripMenuItem.Name = "stopToolStripMenuItem";
-            stopToolStripMenuItem.Size = new Size(116, 22);
+            stopToolStripMenuItem.Size = new Size(180, 22);
             stopToolStripMenuItem.Text = "Stop";
             stopToolStripMenuItem.Click += stopToolStripMenuItem_Click;
             // 
             // clientToolStripMenuItem
             // 
-            clientToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { serverlistToolStripMenuItem });
+            clientToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { serverlistToolStripMenuItem, scheduledTasksToolStripMenuItem });
             clientToolStripMenuItem.Name = "clientToolStripMenuItem";
             clientToolStripMenuItem.Size = new Size(50, 20);
             clientToolStripMenuItem.Text = "Client";
@@ -95,7 +96,7 @@
             // serverlistToolStripMenuItem
             // 
             serverlistToolStripMenuItem.Name = "serverlistToolStripMenuItem";
-            serverlistToolStripMenuItem.Size = new Size(121, 22);
+            serverlistToolStripMenuItem.Size = new Size(180, 22);
             serverlistToolStripMenuItem.Text = "Serverlist";
             serverlistToolStripMenuItem.Click += serverlistToolStripMenuItem_Click;
             // 
@@ -106,6 +107,13 @@
             mainPanel.Name = "mainPanel";
             mainPanel.Size = new Size(800, 426);
             mainPanel.TabIndex = 1;
+            // 
+            // scheduledTasksToolStripMenuItem
+            // 
+            scheduledTasksToolStripMenuItem.Name = "scheduledTasksToolStripMenuItem";
+            scheduledTasksToolStripMenuItem.Size = new Size(180, 22);
+            scheduledTasksToolStripMenuItem.Text = "Scheduled Tasks";
+            scheduledTasksToolStripMenuItem.Click += scheduledTasksToolStripMenuItem_Click;
             // 
             // Main
             // 
@@ -135,5 +143,6 @@
         private ToolStripMenuItem stopToolStripMenuItem;
         private ToolStripMenuItem clientToolStripMenuItem;
         private ToolStripMenuItem serverlistToolStripMenuItem;
+        private ToolStripMenuItem scheduledTasksToolStripMenuItem;
     }
 }

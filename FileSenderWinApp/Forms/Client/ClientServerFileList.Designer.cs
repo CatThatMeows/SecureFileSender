@@ -32,9 +32,12 @@
             ClientServerFileListLV = new ListView();
             FileNameCol = new ColumnHeader();
             SizeCol = new ColumnHeader();
+            PasswordedCol = new ColumnHeader();
             SelectFileDownloadMenuStrip = new ContextMenuStrip(components);
             downloadToolStripMenuItem = new ToolStripMenuItem();
-            PasswordedCol = new ColumnHeader();
+            scheduleToolStripMenuItem = new ToolStripMenuItem();
+            downloadToolStripMenuItem1 = new ToolStripMenuItem();
+            downloadRunToolStripMenuItem = new ToolStripMenuItem();
             SelectFileDownloadMenuStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -44,9 +47,8 @@
             ClientServerFileListLV.ContextMenuStrip = SelectFileDownloadMenuStrip;
             ClientServerFileListLV.Dock = DockStyle.Fill;
             ClientServerFileListLV.Location = new Point(0, 0);
-            ClientServerFileListLV.Margin = new Padding(3, 4, 3, 4);
             ClientServerFileListLV.Name = "ClientServerFileListLV";
-            ClientServerFileListLV.Size = new Size(914, 600);
+            ClientServerFileListLV.Size = new Size(800, 450);
             ClientServerFileListLV.TabIndex = 0;
             ClientServerFileListLV.UseCompatibleStateImageBehavior = false;
             ClientServerFileListLV.View = View.Details;
@@ -62,32 +64,52 @@
             SizeCol.TextAlign = HorizontalAlignment.Center;
             SizeCol.Width = 150;
             // 
-            // SelectFileDownloadMenuStrip
-            // 
-            SelectFileDownloadMenuStrip.ImageScalingSize = new Size(20, 20);
-            SelectFileDownloadMenuStrip.Items.AddRange(new ToolStripItem[] { downloadToolStripMenuItem });
-            SelectFileDownloadMenuStrip.Name = "SelectFileDownloadMenuStrip";
-            SelectFileDownloadMenuStrip.Size = new Size(148, 28);
-            // 
-            // downloadToolStripMenuItem
-            // 
-            downloadToolStripMenuItem.Name = "downloadToolStripMenuItem";
-            downloadToolStripMenuItem.Size = new Size(147, 24);
-            downloadToolStripMenuItem.Text = "Download";
-            downloadToolStripMenuItem.Click += downloadToolStripMenuItem_Click;
-            // 
             // PasswordedCol
             // 
             PasswordedCol.Text = "Passworded";
             PasswordedCol.Width = 120;
             // 
+            // SelectFileDownloadMenuStrip
+            // 
+            SelectFileDownloadMenuStrip.ImageScalingSize = new Size(20, 20);
+            SelectFileDownloadMenuStrip.Items.AddRange(new ToolStripItem[] { downloadToolStripMenuItem, scheduleToolStripMenuItem });
+            SelectFileDownloadMenuStrip.Name = "SelectFileDownloadMenuStrip";
+            SelectFileDownloadMenuStrip.Size = new Size(129, 48);
+            // 
+            // downloadToolStripMenuItem
+            // 
+            downloadToolStripMenuItem.Name = "downloadToolStripMenuItem";
+            downloadToolStripMenuItem.Size = new Size(128, 22);
+            downloadToolStripMenuItem.Text = "Download";
+            downloadToolStripMenuItem.Click += downloadToolStripMenuItem_Click;
+            // 
+            // scheduleToolStripMenuItem
+            // 
+            scheduleToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { downloadToolStripMenuItem1, downloadRunToolStripMenuItem });
+            scheduleToolStripMenuItem.Name = "scheduleToolStripMenuItem";
+            scheduleToolStripMenuItem.Size = new Size(128, 22);
+            scheduleToolStripMenuItem.Text = "Schedule";
+            // 
+            // downloadToolStripMenuItem1
+            // 
+            downloadToolStripMenuItem1.Name = "downloadToolStripMenuItem1";
+            downloadToolStripMenuItem1.Size = new Size(180, 22);
+            downloadToolStripMenuItem1.Text = "Download";
+            downloadToolStripMenuItem1.Click += downloadToolStripMenuItem1_Click;
+            // 
+            // downloadRunToolStripMenuItem
+            // 
+            downloadRunToolStripMenuItem.Name = "downloadRunToolStripMenuItem";
+            downloadRunToolStripMenuItem.Size = new Size(180, 22);
+            downloadRunToolStripMenuItem.Text = "Download & Run";
+            downloadRunToolStripMenuItem.Click += downloadRunToolStripMenuItem_Click;
+            // 
             // ClientServerFileList
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 600);
+            ClientSize = new Size(800, 450);
             Controls.Add(ClientServerFileListLV);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "ClientServerFileList";
             Text = "ClientServerFileList";
             FormClosing += HideForm;
@@ -102,5 +124,8 @@
         private ToolStripMenuItem downloadToolStripMenuItem;
         public ListView ClientServerFileListLV;
         private ColumnHeader PasswordedCol;
+        private ToolStripMenuItem scheduleToolStripMenuItem;
+        private ToolStripMenuItem downloadToolStripMenuItem1;
+        private ToolStripMenuItem downloadRunToolStripMenuItem;
     }
 }

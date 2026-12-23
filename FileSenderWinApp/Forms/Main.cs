@@ -11,7 +11,7 @@ namespace FileSenderWinApp.Forms
 {
     public partial class Main : Form
     {
-        private readonly PacketHandler packetHandler = new Network.ServerPacketHandler(); 
+        private readonly PacketHandler packetHandler = new Network.ServerPacketHandler();
         public Main()
         {
             InitializeComponent();
@@ -47,9 +47,7 @@ namespace FileSenderWinApp.Forms
                 Discover dc = new Discover();
                 List<IPAddress> ips = await dc.ConnectDummmy();
 
-                MessageBox.Show(ips.Count().ToString());
-
-                for(int i = 0; i < ips.Count; i++)
+                for (int i = 0; i < ips.Count; i++)
                     await ((ClientServerList)FormHandler.ClientServerList).Connect(ips[i].ToString(), CoreSettings.CS.Port);
             }
         }
@@ -87,6 +85,11 @@ namespace FileSenderWinApp.Forms
         private void serverlistToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormHandler.LoadForm(FormHandler.ClientServerList);
+        }
+
+        private void scheduledTasksToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormHandler.LoadForm(FormHandler.ClientSchedules);
         }
     }
 }

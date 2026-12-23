@@ -1,10 +1,5 @@
 ﻿using FileSenderWinApp.Forms.Client;
 using FileSenderWinApp.Forms.Server;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FileSenderWinApp.Forms
 {
@@ -15,6 +10,7 @@ namespace FileSenderWinApp.Forms
         public static Form ServerSettings { get; private set; } = new ServerSettings();
         public static Form ClientServerList { get; private set; } = new ClientServerList();
         public static Form ClientServerFileList { get; private set; } = new ClientServerFileList();
+        public static Form ClientSchedules { get; private set; } = new ClientSchedules();
         public static void Init(Main _main)
         {
             Main = _main;

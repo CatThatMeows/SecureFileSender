@@ -17,6 +17,7 @@ namespace FileSenderWinApp
 
             Forms.Main mainForm = new Forms.Main();
             Forms.FormHandler.Init(mainForm);
+            Schedule.InitializeSchedule();
 
             Application.Run(mainForm);
         }
