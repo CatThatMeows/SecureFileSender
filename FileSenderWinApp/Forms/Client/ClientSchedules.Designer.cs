@@ -28,15 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             schedulesLV = new ListView();
             columnHeader = new ColumnHeader();
             fileNameToDownload = new ColumnHeader();
             fileSizeHeader = new ColumnHeader();
+            schedulesContextMenuStrip = new ContextMenuStrip(components);
+            removeToolStripMenuItem = new ToolStripMenuItem();
+            schedulesContextMenuStrip.SuspendLayout();
             SuspendLayout();
             // 
             // schedulesLV
             // 
             schedulesLV.Columns.AddRange(new ColumnHeader[] { columnHeader, fileNameToDownload, fileSizeHeader });
+            schedulesLV.ContextMenuStrip = schedulesContextMenuStrip;
             schedulesLV.Dock = DockStyle.Fill;
             schedulesLV.Location = new Point(0, 0);
             schedulesLV.Name = "schedulesLV";
@@ -60,6 +65,19 @@
             fileSizeHeader.Text = "FileSize";
             fileSizeHeader.Width = 120;
             // 
+            // schedulesContextMenuStrip
+            // 
+            schedulesContextMenuStrip.Items.AddRange(new ToolStripItem[] { removeToolStripMenuItem });
+            schedulesContextMenuStrip.Name = "schedulesContextMenuStrip";
+            schedulesContextMenuStrip.Size = new Size(181, 48);
+            // 
+            // removeToolStripMenuItem
+            // 
+            removeToolStripMenuItem.Name = "removeToolStripMenuItem";
+            removeToolStripMenuItem.Size = new Size(180, 22);
+            removeToolStripMenuItem.Text = "Remove";
+            removeToolStripMenuItem.Click += removeToolStripMenuItem_Click;
+            // 
             // ClientSchedules
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -69,6 +87,7 @@
             Name = "ClientSchedules";
             Text = "ClientSchedules";
             Load += ClientSchedules_Load;
+            schedulesContextMenuStrip.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -78,5 +97,7 @@
         private ColumnHeader columnHeader;
         private ColumnHeader fileNameToDownload;
         private ColumnHeader fileSizeHeader;
+        private ContextMenuStrip schedulesContextMenuStrip;
+        private ToolStripMenuItem removeToolStripMenuItem;
     }
 }

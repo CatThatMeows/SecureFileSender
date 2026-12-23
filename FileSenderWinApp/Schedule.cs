@@ -68,6 +68,17 @@ namespace FileSenderWinApp
                 }
             }
         }
+        public static void RemoveFromSchedules(Schedule schedule)
+        {
+            lock (SyncObject)
+            {
+                if (schedules.Contains(schedule))
+                {
+                    schedules.Remove(schedule);
+                    ExportSchedules();
+                }
+            }
+        }
         private static void AddToListAndExportSchedule(Schedule schedule)
         {
             schedules.Add(schedule);
